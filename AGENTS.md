@@ -41,6 +41,19 @@ Don't use a metaphor when a direct word or phrase says the same thing. Write
 "creates", not "mints". Be concise: the plain phrasing is usually shorter as
 well as clearer.
 
+## Code
+
+### Don't convert bools to integers
+
+Don't turn a bool into a number, as in `count += usize::from(ok)`. It reads
+as if the value were a count. Branch on the bool instead, as in
+`if ok { count += 1 }`, or count with `filter(...).count()`.
+
+### Name bools as predicates
+
+Name boolean variables and fields as predicates, following Rust convention:
+`is_locked` or `has_waiters`, not `locked` or `waiters`.
+
 ## Code comments and documentation
 
 ### Comments record what the code can't say
