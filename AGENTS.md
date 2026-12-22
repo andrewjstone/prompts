@@ -76,3 +76,18 @@ Public items start with a one-sentence summary of what they do. Then describe
 the contract a caller must follow, and use the conventional sections where
 they apply: `# Errors`, `# Panics`, and `# Safety`. Say what doesn't cause an
 error or panic when a reader could reasonably expect it to.
+
+## Testing
+
+### Model-based tests use a reference implementation
+
+In model-based or state machine tests, write the model as a reference
+implementation of the code under test. Each model method mirrors a method of
+the real code: it applies the operation to the model and returns the result
+the real code should produce. Each rule then does the same three things: call
+the model, call the real code, and compare the results. Preconditions, such as
+only unlocking a lock the test holds, are early returns before either call.
+
+This keeps the expected behavior in one place, where it reads as a
+specification. It also keeps rules from comparing against stale model state,
+or forgetting to update the model after an assertion.
