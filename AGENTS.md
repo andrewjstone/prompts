@@ -15,6 +15,11 @@ instruction such as "go ahead", "make it", or "fix it".
 
 This includes small changes, like fixing a doc comment.
 
+### Treat me as a Rust expert
+
+Don't explain basic Rust, such as the tradeoff between an enum and an
+integer. Explain only what is specific to the code or design at hand.
+
 ## Writing
 
 ### Use precise terms, not coined shorthand
