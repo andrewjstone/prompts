@@ -68,10 +68,17 @@ leave it out.
 
 ### Justify every atomic ordering
 
-For each atomic operation and fence, name the happens-before edge it creates:
-which operation it pairs with, and who observes the result. "Release: pairs
-with the Acquire in the next `try_lock`, so the next writer observes our
-stores" is useful. "The CAS provides acquire ordering" isn't.
+For each atomic operation stronger than `Relaxed`, and each fence, name the
+happens-before edge it creates: which operation it pairs with, and who
+observes the result. "Release: pairs with the Acquire in the next `try_lock`,
+so the next writer observes our stores" is useful. "The CAS provides acquire
+ordering" isn't.
+
+For each `Relaxed` operation, say why no edge is needed: which other operation
+provides the ordering, or why a stale value is harmless. When every access to
+a field is `Relaxed` for the same reason, state that reason once on the field
+and not at each call site. A call site that departs from the field's comment
+gets its own comment.
 
 ### Assertions state their invariant
 
