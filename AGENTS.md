@@ -68,17 +68,32 @@ leave it out.
 
 ### Justify every atomic ordering
 
-For each atomic operation stronger than `Relaxed`, and each fence, name the
-happens-before edge it creates: which operation it pairs with, and who
-observes the result. "Release: pairs with the Acquire in the next `try_lock`,
-so the next writer observes our stores" is useful. "The CAS provides acquire
-ordering" isn't.
+Start each ordering comment with `ORDERING:`, as unsafe blocks start with
+`SAFETY:`, so they can be found with grep.
 
-For each `Relaxed` operation, say why no edge is needed: which other operation
-provides the ordering, or why a stale value is harmless. When every access to
-a field is `Relaxed` for the same reason, state that reason once on the field
-and not at each call site. A call site that departs from the field's comment
-gets its own comment.
+When a type's atomics follow a protocol, describe it once in a
+`# Memory ordering` section of the type's doc. List each happens-before edge:
+the operations that pair, the data the edge makes visible, and what a thread
+may assume afterward. Also list the accesses that are `Relaxed`, and why. The
+comment at each operation then names its partner and refers to the section.
+
+For each atomic operation stronger than `Relaxed`, and each fence, name the
+happens-before edge it creates: which operation it pairs with, which data
+becomes visible, and to whom. "Release: pairs with the Acquire in
+`try_lock`, so the next writer observes the frame stores made under this
+lock" is useful. "The CAS provides acquire ordering" isn't.
+
+For a compare-exchange, justify the success and failure orderings
+separately.
+
+For each `Relaxed` operation, say why no edge is needed: which other
+operation provides the ordering, or why a stale value is harmless. When
+several accesses are `Relaxed` for the same reason, state that reason once,
+on the field or in the type's `# Memory ordering` section, and not at each
+call site. A call site that departs from it gets its own comment.
+
+For `SeqCst`, name the total order the code relies on, or say that it is a
+conservative default that could be weakened.
 
 ### Assertions state their invariant
 
