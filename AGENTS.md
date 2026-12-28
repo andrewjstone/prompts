@@ -95,10 +95,13 @@ call site. A call site that departs from it gets its own comment.
 For `SeqCst`, name the total order the code relies on, or say that it is a
 conservative default that could be weakened.
 
-### Assertions state their invariant
+### Comment assertions only when the invariant isn't obvious
 
-Every `assert!`, `debug_assert!`, `expect`, and `unwrap` that relies on an
-invariant gets a comment saying what the invariant is and why it holds, not
+Most `assert!`, `debug_assert!`, `expect`, and `unwrap` calls need no
+comment: the condition, the message, and the surrounding code already show
+the invariant and why it holds. Add a comment only when they don't, such as
+when the invariant depends on code elsewhere or on a protocol between
+threads. The comment then says what the invariant is and why it holds, not
 just what goes wrong if it doesn't.
 
 ### Start function docs with a verb
