@@ -28,6 +28,18 @@ In code comments and explanations, don't invent shorthand nouns such as
 "shared lockers" or "unlockers". Say exactly who is doing what: "readers
 holding a shared lock", "threads releasing the latch".
 
+### Number the threads and frames in an interleaving
+
+When describing how specific threads interact, such as in a concurrency test
+or a deadlock, name them "thread 1" and "thread 2", not "a thread", "another
+thread", or "the first thread". Name what they contend for the same way, such
+as "frame 1" and "frame 2", not "the frame" and "the other frame". If the
+order matters, use a numbered list with one step per action. In a test, use
+the same names for the variables, such as `thread_1` and `frame_1`.
+
+This is for describing particular threads. A rule that applies to any thread
+can still say "a thread".
+
 ### Use the Oxford comma
 
 In any list of three or more items, put a comma before the final "and" or
@@ -42,6 +54,18 @@ Don't use a metaphor when a direct word or phrase says the same thing. Write
 well as clearer.
 
 ## Code
+
+### Prefer types to documented requirements
+
+When a caller could misuse an interface, use the type system to make the
+mistake impossible, or limit it to one place, instead of documenting what the
+caller must do. For example, return a guard that validates or unlocks, instead
+of a version the caller must pass back, and pair values that must match in one
+type.
+
+A small type or helper is worth adding for this, even if it's used only once.
+One that only shortens the code usually isn't. If the types can't express a
+requirement, or would make the code much harder to follow, document it.
 
 ### Don't convert bools to integers
 
