@@ -71,17 +71,17 @@ leave it out.
 Start each ordering comment with `ORDERING:`, as unsafe blocks start with
 `SAFETY:`, so they can be found with grep.
 
-When a type's atomics follow a protocol, describe it once in a
-`# Memory ordering` section of the type's doc. List each happens-before edge:
-the operations that pair, the data the edge makes visible, and what a thread
-may assume afterward. Also list the accesses that are `Relaxed`, and why. The
-comment at each operation then names its partner and refers to the section.
+When a type's atomics follow a protocol, give a short overview in a
+`# Memory ordering` section of the type's doc: what the protocol guarantees,
+and any rule that applies to every operation. Don't list the individual edges
+there.
 
 For each atomic operation stronger than `Relaxed`, and each fence, name the
-happens-before edge it creates: which operation it pairs with, which data
-becomes visible, and to whom. "Release: pairs with the Acquire in
-`try_lock`, so the next writer observes the frame stores made under this
-lock" is useful. "The CAS provides acquire ordering" isn't.
+operation it pairs with. Explain each happens-before edge once, at the
+operation that relies on it, usually the Acquire: which data becomes visible,
+and to whom. At the other end, name only the partners. "Acquire: pairs with
+the Release in `unlock`, so this writer observes the frame stores made under
+earlier locks" is useful. "The CAS provides acquire ordering" isn't.
 
 For a compare-exchange, justify the success and failure orderings
 separately.
