@@ -119,6 +119,17 @@ call site. A call site that departs from it gets its own comment.
 For `SeqCst`, name the total order the code relies on, or say that it is a
 conservative default that could be weakened.
 
+### Say which thread holds which latch, and when
+
+When a comment relies on a latch for ordering, say what a thread does while
+holding it, not what the latch does: "a thread removes the mapping while
+holding the frame's latch", not "the frame's latch orders the move".
+
+When more than one latch is involved, use a numbered list with one step per
+action, and name the latches held in each step. Then say which latch puts the
+steps in order, and what a thread that doesn't hold it can observe. If a thread
+waits for one latch while holding another, also say what prevents a deadlock.
+
 ### Comment assertions only when the invariant isn't obvious
 
 Most `assert!`, `debug_assert!`, `expect`, and `unwrap` calls need no
