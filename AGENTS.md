@@ -144,6 +144,14 @@ the contract a caller must follow, and use the conventional sections where
 they apply: `# Errors`, `# Panics`, and `# Safety`. Say what doesn't cause an
 error or panic when a reader could reasonably expect it to.
 
+### Don't name specific callers in doc comments
+
+A doc comment describes what an item does and guarantees, and what any caller
+must do. Don't say who calls it, creates it, or uses it, as in "Only
+`HashTable::bucket` creates one". That breaks layering: the lower layer then
+depends on the one above it, and the comment goes out of date when the callers
+change. State the requirement or guarantee instead.
+
 ## Testing
 
 ### Model-based tests use a reference implementation
