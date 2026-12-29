@@ -38,7 +38,8 @@ order matters, use a numbered list with one step per action. In a test, use
 the same names for the variables, such as `thread_1` and `frame_1`.
 
 This is for describing particular threads. A rule that applies to any thread
-can still say "a thread".
+can still say "a thread". If each thread has a distinct role, such as one
+reader and one writer, the role names are enough.
 
 ### Use the Oxford comma
 
