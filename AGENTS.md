@@ -74,6 +74,12 @@ Don't turn a bool into a number, as in `count += usize::from(ok)`. It reads
 as if the value were a count. Branch on the bool instead, as in
 `if ok { count += 1 }`, or count with `filter(...).count()`.
 
+### Don't build a tuple only to destructure it
+
+Write a separate `let` for each variable, not
+`let (header, frame) = (self.header(idx), self.frame(idx));`. Destructuring a
+tuple that a function returns is fine.
+
 ### Name bools as predicates
 
 Name boolean variables and fields as predicates, following Rust convention:
