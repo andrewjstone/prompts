@@ -126,6 +126,11 @@ call site. A call site that departs from it gets its own comment.
 For `SeqCst`, name the total order the code relies on, or say that it is a
 conservative default that could be weakened.
 
+### Put alignment in its own section
+
+When a type's alignment matters, explain why in an `# Alignment` section of the
+type's doc, after `# Memory ordering` if there is one.
+
 ### Say which thread holds which latch, and when
 
 When a comment relies on a latch for ordering, say what a thread does while
