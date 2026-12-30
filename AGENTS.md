@@ -166,6 +166,13 @@ change. State the requirement or guarantee instead.
 
 ## Testing
 
+### Describe what a test checks, not how the code works
+
+A test's doc says what the test does and what must hold. Mention internals,
+such as private functions, flag bits, or which path the code takes, only if
+the test calls or checks them directly, or if they explain why the test is set
+up as it is.
+
 ### Model-based tests use a reference implementation
 
 In model-based or state machine tests, write the model as a reference
