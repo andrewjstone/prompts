@@ -35,7 +35,7 @@ or a deadlock, name them "thread 1" and "thread 2", not "a thread", "another
 thread", or "the first thread". Name what they contend for the same way, such
 as "frame 1" and "frame 2", not "the frame" and "the other frame". If the
 order matters, use a numbered list with one step per action. In a test, use
-the same names for the variables, such as `thread_1` and `frame_1`.
+the same names for the variables, such as `thread1` and `frame1`.
 
 This is for describing particular threads. A rule that applies to any thread
 can still say "a thread". If each thread has a distinct role, such as one
